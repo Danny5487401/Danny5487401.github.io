@@ -100,6 +100,8 @@ LongMemEval 是一个面向多轮多会话历史的长期记忆能力的评测�
 - https://github.com/TencentCloud/TencentDB-Agent-Memory
 - https://github.com/rohitg00/agentmemory: Agent 执行工具调用时，它通过 Hook 机制自动静默捕获所有操作
 - https://github.com/vectorize-io/hindsight: 模仿人类记忆的组织方式：把原始事实、亲身经历、归纳观察、策划摘要分层管理，让 Agent 能像人一样从经验中形成理解，而不只是背诵对话记录。
+- https://github.com/letta-ai/letta : 前身 formerly known as (f.k.a. ) MemGPT
+- https://github.com/volcengine/OpenViking: 把上下文管理做成一个数据库，用文件系统的范式来组织所有内容。记忆、资源、技能，统一挂在 viking:// 这棵虚拟目录树下。
 
 
 
@@ -130,7 +132,7 @@ LongMemEval 是一个面向多轮多会话历史的长期记忆能力的评测�
 
 
 
-#### 流程拆成三个核心动作
+#### 三个核心动作
 
 ##### retain: 结构化理解保留
 
@@ -153,6 +155,10 @@ recall() 负责从记忆库中检索信息。它不是单一策略检索，而�
 
 ##### Reflect：从记忆中生成新认知
 reflect 是 Hindsight 中最像"思考"的操作。它不是检索已有信息，而是对已有记忆进行深度分析，形成新的连接和洞察。
+
+
+
+
 
 
 
