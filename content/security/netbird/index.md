@@ -15,14 +15,22 @@ NetBird 依赖四个组件：客户端（或代理）、Management 管理、Sign
 
 ## 基本概念
 
-### NAT
+### NAT( Network Address Translation)
+https://docs.netbird.io/about-netbird/understanding-nat-and-connectivity#what-is-nat
 
+{{<figure src="./nat_n_filter.png#center" width=800px >}}
 经典的 NAT（NAPT）可分为 full cone 完全圆锥型、restricted cone 受限圆锥型、port restricted cone  端口受限圆锥型和 symmetric 对称型四种.
+
+
+nat 检测工具: https://natchecker.com/zh , 检测前关闭其他 vpn .
+
+
 
 
 
 ### P2P（Peer-to-Peer 点对点)
 {{<figure src="./p2p.png#center" width=800px >}}
+
 
 如果连接双方都是公网地址，则可以直接访问到对方，从而建立连接。但大部分情况下其中一方或者双方都不是公网地址，而是隐藏在 NAT（Network Address Translation，网络地址转换）之后的内网地址，此时要建立连接，就得使用某种能绕过 NAT 的 hole punching 打洞技术。
 
@@ -34,10 +42,10 @@ NetBird 依赖四个组件：客户端（或代理）、Management 管理、Sign
 - 当 A 向 B 第二次发送数据包时，因为 NAT_B 也有了 A 和 B 的映射记录，所以 A 也请求成功。于是打洞完成，A 和 B 可以直接建立点对点连接（Session A-B）。
 
 
-### STUN（Session Traversal Utilities for NAT)
+### STUN（Session Traversal Utilities for NAT，NAT 会话穿越应用程序）
 https://datatracker.ietf.org/doc/html/rfc8489
 
-STUN（Session Traversal Utilities for NAT，NAT 会话穿越应用程序）是一种允许位于 NAT 之后的客户端找出自己的公网地址，并判断出 NAT 限制其直连的方法的协议.
+是一种允许位于 NAT 之后的客户端找出自己的公网地址，并判断出 NAT 限制其直连的方法的协议.
 
 STUN技术需要一个位于公网的STUN server，它实现了一个基于client-server的协议（该协议见RFC5389），由客户端主动发起连接，STUN server会通知STUN client它的公网IP以及公网端口.
 
@@ -47,8 +55,8 @@ STUN在大多数的NAT网络中（完全圆锥型NAT、受限圆锥型NAT和端�
 STUN服务器收到客户端发送的binding request包，会从IP协议拿到外网的IP，从传输协议拿到PORT，最后将IP与PORT做异或处理放到binding response的XOR-MAPPED-ADDRESS中返回，客户端拿到后回调给上层。
 
 
-### TURN（Traversal Using Relays around NAT）
-TURN（Traversal Using Relays around NAT，NAT 中继遍历程序）.
+### TURN（Traversal Using Relays around NAT，NAT 中继遍历程序）
+
 当两个客户端由于对称型NAT原因不能建立连接可以使用一个TURN作为中继，两个客户端分别和TURN server建立连接，TURN server返回它自己的IP和端口给两个客户端，TURN server作为中继，使用UDP协议给两个客户端直接转发报文。
 
 
@@ -102,3 +110,4 @@ ICE会同时使用STUN和TURN，它通过这两个技术获得IP地址和端口�
 
 ## 参考
 - [P2P 打洞原理](https://webrtc.mthli.com/basic/p2p-hole-punching/)
+- [实战各NAT类型之间的打洞可行性](https://www.bilibili.com/video/BV18rk7BqEcD)
