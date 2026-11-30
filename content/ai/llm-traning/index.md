@@ -121,7 +121,63 @@ Softmax 是用于多类分类问题的激活函数，在多类分类问题中，
 
 
 
+
+## AI 模型格式
+常见的 AI 模型格式，包括：
+
+- GGUF
+- PyTorch
+- Safetensors
+- ONNX
+
+
+### GGUF（ GPT-Generated Unified Format ）
+{{<figure src="gguf_structure.png#center" width=800px title="informer 信息" >}}
+
+https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
+是推理框架 llama.cpp 中使用的一种专为大语言模型设计的二进制文件格式，旨在实现模型的快速加载和保存，同时易于读取。
+
+
+特点: 
+- 「单文件部署」 ：模型可以轻松分发和加载，不需要任何外部文件来提供额外信息。
+- 「可扩展性」 ：可以在不破坏与现有模型的兼容性的情况下，向基于 GGML 的执行器添加新功能或向 GGUF 模型添加新信息。
+- 「mmap兼容性」 ：可以使用 mmap 加载模型，以实现快速加载和保存。
+- 「易于使用」 ：可以使用少量代码轻松加载和保存模型，无论使用何种语言，无需外部库。
+- 「完整信息」 ：加载模型所需的所有信息都包含在模型文件中，用户无需提供任何额外信息。
+
+
+
+GGUF命名约定: GGUF 遵循 <BaseName><SizeLabel><FineTune><Version><Encoding><Type><Shard>.gguf 的命名约定，其中每个组件由 - 分隔（如果存在）
+
+
+解释  MinerU2.5-Pro-2605-1.2B-GGUF
+
+
+
+
+一个 GGUF 文件由三大部分组成：
+
+1. 文件头
+2. 元数据与张量信息
+3. 张量数据
+
+
+### PyTorch (.pt/.pth)
+.pt/.pth 扩展名代表 PyTorch 的默认序列化格式，存储包含学习参数（权重、偏置）、优化器状态和训练元数据的模型状态字典。
+
+PyTorch 格式基于 Python 的 pickle 模块，该模块用于序列化 Python 对象。
+
+
+### ONNX（Open Neural Network Exchange）
+
+开放神经网络交换格式提供了一种与供应商无关的机器学习模型表示方法。它是 ONNX 生态系统 的一部分，该生态系统包括用于不同框架（如 PyTorch、TensorFlow 和 MXNet）之间互操作的工具和库.
+
+与 GGUF 或 Safetensors 不同，ONNX 不仅包含模型的张量和元数据，还包含模型的计算图
+
+
+
 ## 参考
 
 - [一文读懂AI模型量化、蒸馏和剪枝](https://zhuanlan.zhihu.com/p/21546819636)
 - [大模型分布式训练并行技术（一）-概述](https://zhuanlan.zhihu.com/p/598714869)
+- [GGUF 格式：本地 LLM 推理完整指南](https://www.datacamp.com/zh/tutorial/gguf-format-a-complete-guide)

@@ -12,6 +12,7 @@ tags:
 DeepSeek Harness（简称 `dsh`）是 DeepSeek 开源的 AI Agent 运行框架。它基于 [Cordis](https://github.com/cordiverse/cordis)，将模型适配器、工具注册、会话日志和 Agent 循环等能力组织为插件。运行时通过 profile 组合插件，而不是把这些能力固定在单一核心中。
 
 ## 架构
+https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md
 
 - **插件**：向共享上下文注册服务、事件和可撤销的扩展能力。
 - **Bundle**：提供一组插件及其配置。
