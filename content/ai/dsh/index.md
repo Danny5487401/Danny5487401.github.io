@@ -21,7 +21,7 @@ https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md
 
 
 三层运行结构: 
-{{<figure src="./transformer_architecture.png#center" width=800px >}}
+{{<figure src="./process.png#center" width=800px >}}
 
 - 最上面是组合层。Profile 选择一种完整的运行方式，Bundle 提供一组可以复用的插件配置，Patch 再叠加当前用户、机器或环境的差异。Cordis 最终把这些配置展开成一棵真正运行的插件树。
 - 中间是执行层。任务进入一个 Turn，Turn 中包含一个或多个 Step。每个 Step 通常对应一次模型推进：准备上下文、发出模型请求、接收模型输出、执行模型提出的工具调用，再判断是否需要进入下一步。
