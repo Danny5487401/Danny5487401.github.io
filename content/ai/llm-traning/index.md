@@ -122,6 +122,60 @@ Softmax 是用于多类分类问题的激活函数，在多类分类问题中，
 
 
 
+
+
+## 损失函数 ( Loss Function )
+损失函数（loss function）就是用来度量模型的预测值f(x)与真实值Y的差异程度的运算函数，它是一个非负实值函数，通常使用L(Y, f(x))来表示，损失函数越小，模型的鲁棒性就越好。
+
+
+损失函数大致可分为两种：回归损失（针对连续型变量）和分类损失（针对离散型变量）.
+
+
+## 常见的损失函数
+
+（1）均方误差（Mean Squared Error，MSE）：用于回归问题，计算预测值与真实值之间的平均平方差。
+（2）交叉熵损失（Cross-Entropy Loss）：用于分类问题，特别是二分类和多分类问题。常见的交叉熵损失函数有二分类交叉熵损失（Binary Cross-Entropy Loss）和多分类交叉熵损失（Categorical Cross-Entropy Loss）。
+（3）对数似然损失（Log  Loss）：与交叉熵损失类似，常用于二分类问题。
+（4）Hinge损失：用于支持向量机（SVM）中的最大间隔分类问题。
+（5）KL散度（Kullback-Leibler Divergence）：用于衡量两个概率分布之间的差异。
+（6）Huber损失：介于均方误差和绝对值误差之间，对异常值不敏感。
+（7）绝对值误差（Mean Absolute Error，MAE ）：计算预测值与真实值之间的平均绝对差。
+（8）二分类Hinge损失：用于支持向量机（SVM）中的二分类问题。
+
+
+
+
+常见的回归损失函数
+
+对于回归（regression）任务，设真实值为 {{< math >}}$y${{< /math >}}，预测值为 {{< math >}}$f(x)${{< /math >}}，残差为 {{< math >}}$r = y - f(x)${{< /math >}}。
+
+- **平方损失（Squared Loss）**为 {{< math >}}$r^2${{< /math >}}。损失随残差的绝对值按平方增长，因此少数误差很大的样本也可能对训练产生较大影响。
+- **绝对值损失（Absolute Loss）**为 {{< math >}}$|r|${{< /math >}}。损失随残差的绝对值线性增长，对异常值比平方损失更稳健。它在 {{< math >}}$r = 0${{< /math >}} 处连续，但不可导。
+- **Huber 损失（Huber Loss）**用阈值 {{< math >}}$\delta > 0${{< /math >}} 将损失分为两段。
+
+{{< math >}}
+$$
+L_\delta(r) =
+\begin{cases}
+\frac{1}{2}r^2, & |r| \le \delta, \\
+\delta|r| - \frac{1}{2}\delta^2, & |r| > \delta.
+\end{cases}
+$$
+{{< /math >}}
+
+Huber 损失在阈值以内按平方增长，在阈值以外按线性增长。两段在分界点的斜率相同，因此损失处处可导，同时减小了较大残差对训练的影响。
+
+下图比较三种损失随残差的变化，Huber 损失的阈值取 {{< math >}}$\delta = 1${{< /math >}}。
+
+{{< figure src="regression-losses.png" alt="平方损失、绝对值损失和 Huber 损失曲线。残差绝对值超过 1 后，Huber 损失线性增长。" >}}
+
+### 交叉熵损失(Cross-Entropy Loss)
+又称为对数似然损失(Log-likelihood Loss)、对数损失，二分类时还可称之为逻辑斯谛回归损失(Logistic Loss)。
+
+
+
+
+
 ## AI 模型格式
 常见的 AI 模型格式，包括：
 
