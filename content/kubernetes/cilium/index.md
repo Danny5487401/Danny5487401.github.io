@@ -138,7 +138,7 @@ eBPF 的执行需要三步：
 
 - 辅助函数 (Helper Functions)：辅助函数是内核提供的一组预定义函数，eBPF 程序可以通过调用这些函数来与内核其他子系统交互或执行特定操作，例如操作映射（查找、更新、删除元素）、修改数据包内容、获取当前时间戳、进行尾调用等。
 
-{{<figure src="./tal_call.png#center" width=800px >}}
+{{<figure src="./tail_call.png#center" width=800px >}}
 - 尾调用 (Tail Calls)：尾调用是一种机制，允许一个 eBPF 程序调用另一个 eBPF 程序，而无需返回到原始程序。
 
 #### eBPF 应用

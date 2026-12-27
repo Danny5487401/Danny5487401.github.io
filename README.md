@@ -115,50 +115,37 @@ _index.md索引页面在Hugo内容中是个特殊角色。它允许您在列表�
 
 
 
-## 命令使用
+## 本地运行
 
+本站使用 HugoBlox Kit v0.12.0、Hugo Extended 0.159.2、Go、Node.js 22、pnpm 10.14.0 和 Python 3。作者资料在 `data/authors/admin.yaml`，头像在 `assets/media/authors/admin.jpg`。
 
-```shell
-# hugo 版本
-✗ hugo version
-hugo v0.139.0+extended+withdeploy darwin/arm64 BuildDate=2024-11-18T16:17:45Z VendorInfo=brew
+首次构建时为 Hugo 单独准备可写的模块缓存，避免和 Go 默认的只读模块缓存冲突。每次打开新终端都应设置同一个 `GOMODCACHE`。
+
+```sh
+hugo version
+pnpm install --frozen-lockfile
+export GOMODCACHE="$PWD/node_modules/.cache/hugo-mod"
+go mod download -modcacherw all
+pnpm run build
+pnpm test
+python3 -m http.server 1313 --bind 127.0.0.1 --directory public
 ```
 
-### 添加内容
-```shell
-✗ hugo new content content/kubernetes/workqueue/index.md
-```
+打开 [本地预览](http://localhost:1313/)。全文搜索使用构建时生成的 Pagefind 索引。更新文章后运行 `pnpm run build` 重建索引。
 
+日常编辑可用 `pnpm dev` 开启热更新。添加草稿时可运行 `hugo new content content/kubernetes/workqueue/index.md`，再用 `pnpm dev --buildDrafts` 预览。
 
-### 本地调试
+## 模板升级和发布
 
-```shell
-✗ hugo server --minify --buildDrafts
-```
-
-
-### 发布
-
-实际提交代码触发 GitHub Actions
-
-
-
-## 升级 Hugo Themes or Plugins
-
-插件当前在单独的文件 config/_default/module.yaml 
-
-1. 更改 go.mod 版本
-```shell
-hugo mod get -u github.com/HugoBlox/hugo-blox-builder/modules/blox-tailwind@v0.3.1
-```
-2. 更改 github 流水线 WC_HUGO_VERSION 兼容版本
-
+- 根据 [HugoBlox 发布说明](https://github.com/HugoBlox/kit/releases) 核对支持的 Hugo 版本，更新 `go.mod`、`go.sum` 和对应构建配置。
+- 保留原有文章路径，Giscus 根据 pathname 匹配讨论。用 `python3 tests/check_blog.py public --baseline /path/to/old/public` 检查历史页面和 RSS 地址。
+- 推送到 `main` 后，GitHub Actions 会构建站点、生成搜索索引并检查页面，通过后发布到 GitHub Pages。
 
 ## 扩展:https://docs.hugoblox.com/reference/extend/
 
 
 ## 参考
-- [Hugo Academic Blog Theme 本文采用的模版](https://github.com/HugoBlox/theme-blog)
+- [Hugo Academic Blog Theme 本文采用的模版](https://github.com/HugoBlox/hugo-theme-data-science-blog)
 - [hugoblox 文档](https://docs.hugoblox.com/)
 - [hugo 官方中文文档](https://hugo.opendocs.io/content-management/)
 - [hugo 官方英文文档](https://gohugo.io/documentation/)

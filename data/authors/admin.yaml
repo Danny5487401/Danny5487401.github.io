@@ -1,0 +1,26 @@
+schema: hugoblox/author/v1
+slug: admin
+is_owner: true
+name:
+  display: Danny
+  given: Danny
+  family: Xia
+  pronunciation: dæni
+status:
+  icon: 😍
+role: Devops
+bio: Life is short 人生苦短，及时行乐.
+affiliations:
+- name: Fujian University of Technology
+  url: https://www.fjut.edu.cn/main.htm/
+links:
+- icon: at-symbol
+  url: mailto:540021730@qq.com
+  label: E-mail Me
+- icon: academicons/cv
+  url: /uploads/resume.pdf
+  label: Download my resume
+- icon: rss
+  url: /post/index.xml
+  label: Subscribe to my blog via RSS feed
+website: https://danny5487401.github.io/

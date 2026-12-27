@@ -117,24 +117,21 @@ renders as
 
 Use [callouts](https://docs.hugoblox.com/reference/markdown/#callouts) (aka _asides_, _hints_, or _alerts_) to draw attention to notes, tips, and warnings.
 
-By wrapping a paragraph in `{{%/* callout note */%}} ... {{%/* /callout */%}}`, it will render as an aside.
+Start a blockquote with `[!NOTE]` to render it as an aside.
 
 ```markdown
-{{%/* callout note */%}}
-A Markdown aside is useful for displaying notices, hints, or definitions to your readers.
-{{%/* /callout */%}}
+> [!NOTE]
+> A Markdown aside is useful for displaying notices, hints, or definitions to your readers.
 ```
 
 renders as
 
-{{% callout note %}}
-A Markdown aside is useful for displaying notices, hints, or definitions to your readers.
-{{% /callout %}}
+> [!NOTE]
+> A Markdown aside is useful for displaying notices, hints, or definitions to your readers.
 
 Or use the `warning` callout type so your readers don't miss critical details:
 
-{{% callout warning %}}
-A Markdown aside is useful for displaying notices, hints, or definitions to your readers.
-{{% /callout %}}
+> [!WARNING]
+> A Markdown aside is useful for displaying notices, hints, or definitions to your readers.
 
 ## Did you find this page helpful? Consider sharing it 🙌

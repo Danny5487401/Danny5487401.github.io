@@ -87,7 +87,7 @@ OAuth 2.0 核心规范定义了两种客户端类型， confidential 机密的�
 
 
 
-{{<figure src="./authorization_code_with_pkce.png.png#center" width=800px >}}
+{{<figure src="./authorization_code_with_pkce.png#center" width=800px >}}
 
 在向授权服务器的 authorize endpoint 请求时，需要额外的 code_challenge 和 code_challenge_method 参数， 向 token endpoint 请求时， 需要额外的 code_verifier 参数， 最后授权服务器会对这三个参数进行对比验证， 通过后颁发令牌.
 
