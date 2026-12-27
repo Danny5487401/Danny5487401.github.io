@@ -3,10 +3,10 @@ title: 'Home'
 date: 2023-10-24
 type: landing
 sections:
-  - block: biography
+  - block: resume-biography
     content:
-      # The user's folder name in content/authors/
       username: admin
+      text: 人生苦短，把酒倒满。 Danny xia 只是一个热爱 Rust, Golang 编程的 devops 工程师。
     design:
       spacing:
         padding: [0, 0, 0, 0]

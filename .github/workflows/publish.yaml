@@ -1,7 +1,7 @@
 name: Deploy website to GitHub Pages
 
 env:
-  WC_HUGO_VERSION: '0.136.5'
+  WC_HUGO_VERSION: '0.159.2'
 
 on:
   # Trigger the workflow every time you push to the `main` branch
@@ -25,23 +25,33 @@ jobs:
   build:
     if: github.repository_owner != 'HugoBlox'
     runs-on: ubuntu-latest
+    env:
+      GOMODCACHE: /tmp/hugo_cache_runner/modules
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           # Fetch history for Hugo's .GitInfo and .Lastmod
           fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ env.WC_HUGO_VERSION }}
           extended: true
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: /tmp/hugo_cache_runner/
           key: ${{ runner.os }}-hugomod-${{ hashFiles('**/go.mod') }}
           restore-keys: |
             ${{ runner.os }}-hugomod-
+      - name: Download Hugo modules
+        run: go mod download -modcacherw all
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
@@ -50,9 +60,11 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: |
           echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
-          hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          pnpm exec hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Generate Pagefind search index
-        run: npx pagefind --source "public"
+        run: pnpm run pagefind
+      - name: Check published pages
+        run: pnpm test
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,71 +1,56 @@
-# SITE SETUP
-# Guide: https://docs.hugoblox.com/tutorial/
-# Documentation: https://docs.hugoblox.com/
-# This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
-
-# Appearance
-appearance:
-  mode: system
-  color: blue
-
-# SEO
-marketing:
-  seo:
-    site_type: Person
-    local_business_type: ''
-    org_name: ''
-    description: '技术分享博客'
-    twitter: 'GetResearchDev'
-  analytics:
-    google_analytics: 'G-BM6R1NKV1S'
-    baidu_tongji: ''
-    plausible: ''
-    fathom: ''
-    pirsch: ''
-  verification:
-    google: ''
-    baidu: ''
-
-# Site header
-header:
-  navbar:
+hugoblox:
+  schema: '2.0'
+  identity:
+    name: Danny's IT Shared Blog
+    type: person
+    description: 技术分享博客
+    social:
+      twitter: GetResearchDev
+  theme:
+    mode: system
+    pack: default
+    colors:
+      primary: blue
+  typography:
+    pack: system
+  header:
     enable: true
-    show_search: true
-    show_theme_chooser: true
-
-# Site footer
-footer:
+    style: navbar
+    search: true
+    theme_toggle: true
+  footer:
+    style: minimal
   copyright:
-    notice: '© {year} Me. This work is licensed under {license}'
+    notice: © {year} Me. This work is licensed under {license}
     license:
-      enable: true
       allow_derivatives: false
       share_alike: true
       allow_commercial: false
-
-# Localization
-locale:
-  date_format: 'Jan 2, 2006'
-  time_format: '3:04 PM'
-
-# Site features
-features:
-  math:
+      type: cc
+  content:
+    math:
+      enable: true
+  search:
     enable: true
-  privacy_pack:
-    enable: false
-  repository:
-    url: 'https://github.com/Danny5487401/Danny5487401.github.io/'
-    content_dir: content
-    branch: main
-
-  comment:
-    provider: 'giscus'
+  comments:
+    enable: true
+    provider: giscus
     giscus:
-      repo: 'Danny5487401/Danny5487401.github.io'
-      repo_id: 'R_kgDOK7itBA'
-      category: 'General'
-      category_id: 'DIC_kwDOK7itBM4Cb5Vu'
+      repo: Danny5487401/Danny5487401.github.io
+      repo_id: R_kgDOK7itBA
+      category: General
+      category_id: DIC_kwDOK7itBM4Cb5Vu
       theme: preferred_color_scheme
       language_code: en
       mapping: pathname
+  analytics:
+    google:
+      measurement_id: G-BM6R1NKV1S
+  repository:
+    enable: true
+    url: https://github.com/Danny5487401/Danny5487401.github.io/
+    content_dir: content
+    branch: main
+  locale:
+    date_format: Jan 2, 2006
+    time_format: 3:04 PM

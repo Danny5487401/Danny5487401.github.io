@@ -785,7 +785,7 @@ bridge的某个端口打开 hairpin mode后允许从这个端口收到的包仍�
 这个特性用于NAT场景下，比如docker的nat网络，一个容器访问其自身映射到主机的端口时，包到达bridge设备后走到ip协议栈，经过iptables规则的dnat转换后发现又需要从bridge的收包端口发出，需要开启端口的hairpin mode。
 
 ### vlan
-{{<figure src="./vlan-structur.pnge#center" width=800px >}}
+{{<figure src="./vlan-structure.png#center" width=800px >}}
 
 
 参考配置

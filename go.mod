@@ -1,8 +1,8 @@
-module github.com/HugoBlox/hugo-blox-builder/starters/blog
+module github.com/Danny5487401/Danny5487401.github.io
 
 go 1.19
 
 require (
-	github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-netlify v1.1.2-0.20231125204555-f431a4a2c705
-	github.com/HugoBlox/hugo-blox-builder/modules/blox-tailwind v0.3.1
+	github.com/HugoBlox/kit/modules/blox v0.12.0
+	github.com/HugoBlox/kit/modules/integrations/netlify v0.0.0-20260327032542-ef8ed449c7e8
 )

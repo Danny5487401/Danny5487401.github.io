@@ -54,7 +54,7 @@
     const resetButton = root.querySelector('[data-role="reset"]');
     const status = root.querySelector('[data-role="status"]');
     const output = root.querySelector('[data-role="output"]');
-    const defaultCode = {{ jsonify $defaultCode }};
+    const defaultCode = editor.defaultValue;
 
     async function getPyodide() {
       if (!globalThis.__codexPyodidePromise) {

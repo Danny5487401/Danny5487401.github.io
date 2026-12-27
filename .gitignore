@@ -2,3 +2,5 @@
 public
 resources
 .idea
+node_modules/
+/assets/jsconfig.json

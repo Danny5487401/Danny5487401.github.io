@@ -11,16 +11,12 @@ baseURL: 'https://danny5487401.github.io/' # Website URL
 ############################
 
 cascade:
-  # Blog post options
-  - _target:
-      path: /post/**
-      kind: page
-  - _target:
+  - target:
       path: /kubernetes/**
       kind: page
     pager: true
     editable: true
-    hide_date: false
+    show_date: true
     show_date_updated: true
     reading_time: true
     commentable: true
@@ -46,7 +42,8 @@ removePathAccents: true
 ############################
 
 build:
-  writeStats: true
+  buildStats:
+    enable: true
 enableGitInfo: true
 summaryLength: 30
 pagination:
@@ -61,7 +58,7 @@ permalinks:
   categories: '/category/:slug/'
 disableAliases: true
 outputs:
-  home: [HTML, RSS, headers, redirects]
+  home: [HTML, RSS, headers, redirects, backlinks]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
@@ -92,4 +89,5 @@ security:
   _merge: deep
 sitemap:
   _merge: deep
-
+minify:
+  _merge: deep
