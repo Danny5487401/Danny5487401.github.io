@@ -8,7 +8,7 @@ categories:
 
 [vLLM](https://github.com/vllm-project/vllm) 是伯克利大学LMSYS组织开源的大语言模型高速推理框架.
 
-vLLM 主要用于快速 LLM 推理和服务，通过一种名为PagedAttention的技术，动态地为请求分配KV cache显存，提升显存利用率。
+vLLM（Vectorized Large Language Model） 主要用于快速 LLM 推理和服务，通过一种名为PagedAttention的技术，动态地为请求分配KV cache显存，提升显存利用率。
 
 ## 基本概念
 
@@ -21,14 +21,14 @@ FLOPs：表示Floating Point Operations，表示某个算法的总计算量（�
 算法对于内存带宽的需求通常使用 计算强度 (arithmetic intensity) 来表示，单位是 OPs/byte。意思是在算法中平均每读入单位数据，能支持多少次运算操作。
 
 
-算力 ：也称为计算平台的性能上限，指的是一个计算平台倾尽全力每秒钟所能完成的浮点运算数。floating point operations per second.单位是 FLOPS or FLOP/s。
+算力：也称为计算平台的性能上限，指的是一个计算平台倾尽全力每秒钟所能完成的浮点运算数。floating point operations per second.单位是 FLOPS or FLOP/s。
 
-带宽 ：也即计算平台的带宽上限，指的是一个计算平台倾尽全力每秒所能完成的内存交换量。单位是Byte/s。
+带宽：也即计算平台的带宽上限，指的是一个计算平台倾尽全力每秒所能完成的内存交换量。单位是Byte/s。
 
 计算强度上限 ：两个指标相除即可得到计算平台的计算强度上限。它描述的是在这个计算平台上，单位内存交换最多用来进行多少次计算。单位是FLOPs/Byte
 
 
-### MAC（Memory Access Cost，存储访问开销)
+### MAC ( Memory Access Cost，存储访问开销)
 
 MAC的开销主要来自两方面。一是从存储中读取数据；二是向存储中写数据。与CPU的情况类似，在GPU中，当需要计算时，需将数据从显存中读取并由计算单元进行计算操作。在计算完毕后，再写回到显存中。
 
@@ -42,7 +42,7 @@ MAC的开销主要来自两方面。一是从存储中读取数据；二是向�
 
 ### 为什么需要推理框架
 
-除了分布式推理和支持量化之外，大模型推理框架最大的用处是加速推理。加速推理的主要目的是提高推理效率，减少计算和内存需求，满足实时性要求，降低部署成本：
+除了分布式推理和支持量化之外，大模型推理框架最大的用处是加速推理。加速推理的主要目的是提高推理效率，减少计算和内存需求，满足实时性要求，降低部署成本.
 
 
 ### 常用的推理框架
@@ -80,7 +80,6 @@ MAC的开销主要来自两方面。一是从存储中读取数据；二是向�
 
 
 
-
 - 长短期记忆网络（Long Short-Term Memory Networks，LSTM）
 特点：解决长期依赖问题，通过引入记忆单元和门控机制来控制信息的流动。
 应用：语音识别、文本生成、情感分析等。
@@ -99,8 +98,6 @@ MAC的开销主要来自两方面。一是从存储中读取数据；二是向�
 
 
 在 Transformer 的 Encoder 结构中，使用的是 注意力机制的变种 —— 自注意力（self-attention，自注意力）机制。
-
-
 
 
 
@@ -139,7 +136,7 @@ MAC的开销主要来自两方面。一是从存储中读取数据；二是向�
 
 
 
-## FlashAttention(Fast and Memory Efficient Exact Attention with IO-Awareness）)
+## FlashAttention(Fast and Memory Efficient Exact Attention with IO-Awareness）
 
 (1）Fast（with IO-Awareness），计算快。计算慢的卡点不在运算能力，而是在读写速度上。所以它通过降低对显存（HBM）的访问次数来加快整体运算速度，这种方法又被称为O-Awareness。
 
@@ -152,17 +149,24 @@ MAC的开销主要来自两方面。一是从存储中读取数据；二是向�
 {{<figure src="./transformer_architecture.png#center" width=800px >}}
 
 
-
 第一步进行词嵌入处理，在第一个编码器中，将单词向量化，然后进行位置编码，就是为每个单词添加位置信息，因为 Transformer 不像 RNN 或者 CNN，顺序处理序列，所以需要引入位置编码机制，确保模型能够记住单词的顺序
 
 {{<figure src="./transfomer_encoder_decoder.png#center" width=800px >}}
 每一个编码器内部又分为自注意力层和前馈神经网络层.
 每一个解码器内部又分为三层：自注意力层、编码 - 解码注意力层和前馈神经网络层。
 
-## PagedAttention
+## PagedAttention：类比操作系统的内存分页机制
+
+原理：
+- 每个序列的 Key/Value 缓存被分割成多个“块”（Page）
+- 块之间通过指针链接，实现非连续存储
+- 类似操作系统中的虚拟内存管理
 
 
-PagedAttention 的设计灵感来自操作系统的虚拟内存分页管理技术。
+优势：
+- 支持变长序列批处理
+- 显存利用率提高 24% 以上
+- 更好的支持并发推理
 
 
 ### 场景
@@ -173,7 +177,7 @@ PagedAttention在Parallel Sampling和Beam Search 场景上的优势
 
 {{<figure src="./ParallelSampling.png#center" width=800px >}}
 
-Parallel Sampling：我给模型发送一个请求，希望它对prompt做续写，并给出三种不同的回答。我们管这个场景叫parallel sampling. 
+Parallel Sampling：我给模型发送一个请求，希望它对prompt做续写，并给出三种不同的回答。我们管这个场景叫 parallel sampling. 
 
 
 #### Beam Search

@@ -24,7 +24,7 @@ InfiniBand采用以应用程序为中心的消息传递方法，找到从一个�
 
 
 
-#### IB( Infiniband 协议)
+#### IB (Infiniband 协议)
 {{<figure src="./Infiniband_structure.png#center" width=800px >}}
 - 物理层定义了在线路上如何将比特信号组 成符号,然后再组成帧、 数据符号以及包之间的数据填 充等,详细说明了构建有效包的信令协议等；
 - 链路层定义了数据包的格式以及数据包操作的协议,如流控、 路由选择、 编码、解码等；网络层通过在数据包上添加一个40字节的全局的路由报头(Global Route Header,GRH)来进行路由的选择,对数据进行转发。在转发的过程中,路由 器仅仅进行可变的CRC校验,这样就保证了端到端的数据传输的完整性；
@@ -170,8 +170,7 @@ GPU设备存储：
 * PCIE BUS：PCIE标准的数据通道，数据就是通过该通道从显卡到达主机；
 * BUS： 总线。计算机内部各个存储之间交互数据的通道；
 * PCIE-to-PCIE：显卡之间通过PCIE直接传输数据；
-* NVLINK：显卡之间的一种专用的数据传输通道，由NVIDIA公司推出
-
+* NVLINK：显卡之间的一种专用的数据传输通道，由NVIDIA公司推
 
 ## GPU是如何做计算
 
@@ -179,6 +178,23 @@ GPU设备存储：
 
 负责GPU计算的一个核心组件叫SM（Streaming Multiprocessors，流式多处理器），可以将其理解成GPU的计算单元，一个SM又可以由若干个SMP（SM Partition）组成，例如图中就由4个SMP组成。
 SM就好比CPU中的一个核，但不同的是一个CPU核一般运行一个线程，但是一个SM却可以运行多个轻量级线程（由Warp Scheduler控制，一个Warp Scheduler会抓一束线程（32个）放入cuda core（图中绿色小块）中进行计算）。
+
+## gpu 架构
+
+[nvidia 官方架构](https://www.nvidia.cn/technologies/)
+
+NVIDIA一般以历史上一些著名科学家的姓氏命名自己的GPU微架构.
+
+- Tesla 2006 尼古拉·特斯拉
+- Fermi 2010 恩里科·费米
+- Kepler 2012 约翰内斯·开普勒
+- Maxwell 2014 麦詹姆斯·克拉克·麦克斯韦
+- Pascal 2016 布莱兹·帕斯卡
+- Volta 2017 亚历山德罗·伏打
+- Turing 2018 艾伦·图灵
+- Ampere 2020 安德烈-玛丽·安培
+- Hopper 2022 格蕾丝·霍珀
+
 
 ## GPU 内存管理
 
@@ -215,7 +231,9 @@ SM就好比CPU中的一个核，但不同的是一个CPU核一般运行一个线
 ### UM (Unified Memory 统一内存管理)
 
 
+
 ## nvidia-smi(NVIDIA System Management Interface)
+
 
 nvidia-smi 调用的是 NVML。NVML 全称是 NVIDIA Management Library，提供了一组 C API，用于 NVIDIA GPU 监控和管理的库。
 ```shell
@@ -238,8 +256,9 @@ http://developer.nvidia.com/nvidia-management-library-nvml/
 http://pypi.python.org/pypi/nvidia-ml-py/
 
 
-# 查看GPU运行情况
+# 查看GPU运行情况: 
 $ nvidia-smi
+# 该显卡为 NVIDIA A30，总显存 24GB，已使用约 10.9GB（主要由 vLLM 进程占用）；采样时 GPU 利用率为 0%，温度为 32℃，功耗为 33W，上限为 165W。
 Thu Apr 16 14:17:04 2026
 +---------------------------------------------------------------------------------------+
 | NVIDIA-SMI 535.129.03             Driver Version: 535.129.03   CUDA Version: 12.2     |
@@ -276,7 +295,7 @@ Thu Apr 16 14:17:04 2026
 
 
 ## 参考
-- [nvidia 官方架构](https://www.nvidia.cn/technologies/)
+
 - [浅谈GPU通信和PCIe P2P DMA](https://zhuanlan.zhihu.com/p/430101220)
 - [nvidia-smi 基本使用](https://www.chenshaowen.com/blog/basic-usage-of-nvidia-smi.html)
 - [infiniBand简介](https://blog.csdn.net/maopig/article/details/121362576)
